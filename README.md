@@ -1,44 +1,44 @@
 # Bella Napoli
 
-Backend de um sistema de pedidos para uma pizzaria, desenvolvido em Python com PostgreSQL e SQLAlchemy, com foco em regras de negócio, persistência de dados, checkout, pagamentos e testes automatizados.
+Backend of an ordering system for a pizzeria, developed in Python with PostgreSQL and SQLAlchemy, focusing on business rules, data persistence, checkout, payments and automated tests.
 
-> **Status:** Em desenvolvimento — o núcleo de domínio e serviços do backend está implementado e validado. A camada de API HTTP será construída na próxima etapa.
+> **Status:** In development — the backend's domain and services core is implemented and validated. The HTTP API layer will be built in the next step.
 
 ## Overview
 
-O Bella Napoli está sendo desenvolvido como um sistema de pedidos capaz de representar o fluxo de uma compra desde a configuração dos produtos até a finalização do pedido e o processamento do pagamento.
+Bella Napoli is being developed as an ordering system capable of representing the flow of a purchase from product configuration to order completion and payment processing.
 
-O backend atualmente contempla catálogo, variantes de produtos, clientes, endereços, pedidos, personalização de pizzas, entrega, horários de funcionamento, precificação, histórico de status e pagamentos.
+The backend currently covers catalog, product variants, customers, addresses, orders, pizza customization, delivery, opening hours, pricing, status history and payments.
 
-A aplicação utiliza PostgreSQL para persistência, SQLAlchemy para mapeamento objeto-relacional e Alembic para versionamento do schema do banco de dados.
+The application uses PostgreSQL for persistence, SQLAlchemy for object-relational mapping and Alembic for versioning the database schema.
 
-## Principais recursos
+## Main features
 
-* Catálogo com categorias, produtos e variantes.
-* Configuração de pizzas inteiras e meio a meio.
-* Seleção de sabores e bordas com regras de preço.
-* Cadastro de clientes e endereços.
-* Pedidos com itens e dados registrados no momento da compra.
-* Cálculo de subtotal, taxa de entrega e total.
-* Validação de zonas de entrega atendidas.
-* Controle de horários de funcionamento.
-* Histórico das mudanças de status dos pedidos.
-* Checkout com retirada ou entrega.
-* Pagamentos em dinheiro, cartão e PIX demonstrativo.
-* Controle de tentativas e estados de pagamento.
-* Confirmação idempotente de pagamentos PIX.
-* Expiração de pagamentos PIX.
-* Migrations de banco de dados com Alembic.
-* Scripts para carga inicial de catálogo, bordas, zonas de entrega e horários.
-* Suíte automatizada de testes para regras de domínio e serviços.
+* Catalog with categories, products and variants.
+* Configuration of whole and half-and-half pizzas.
+* Selection of flavors and crusts with pricing rules.
+* Customer and address registration.
+* Orders with items and data recorded at the time of purchase.
+* Calculation of subtotal, delivery fee and total.
+* Validation of served delivery zones.
+* Opening hours control.
+* History of order status changes.
+* Checkout with pickup or delivery.
+* Payments in cash, card and demonstrative PIX.
+* Control of payment attempts and states.
+* Idempotent confirmation of PIX payments.
+* Expiration of PIX payments.
+* Database migrations with Alembic.
+* Scripts for initial loading of catalog, crusts, delivery zones and hours.
+* Automated test suite for domain rules and services.
 
-## Arquitetura
+## Architecture
 
-O backend separa as responsabilidades entre regras de negócio, serviços de aplicação e persistência.
+The backend separates responsibilities between business rules, application services and persistence.
 
 ```mermaid
 flowchart LR
-    A[Aplicação / futura API] --> B[Services]
+    A[Application / future API] --> B[Services]
     B --> C[Domain]
     B --> D[SQLAlchemy Models]
     D --> E[(PostgreSQL)]
@@ -48,18 +48,18 @@ flowchart LR
     G --> B
 ```
 
-### Organização das camadas
+### Layer organization
 
-| Diretório       | Responsabilidade                                                   |
+| Directory       | Responsibility                                                     |
 | --------------- | ------------------------------------------------------------------ |
-| `app/domain/`   | Regras de negócio, validações, precificação e transições de estado |
-| `app/services/` | Fluxos de pedidos, checkout e pagamentos                           |
-| `app/models/`   | Modelos SQLAlchemy persistidos no banco                            |
-| `app/db/`       | Configuração da integração com o banco                             |
-| `app/core/`     | Configurações centrais da aplicação                                |
-| `alembic/`      | Migrations e evolução do schema                                    |
-| `scripts/`      | Scripts de carga inicial e utilitários                             |
-| `tests/`        | Testes automatizados                                               |
+| `app/domain/`   | Business rules, validations, pricing and state transitions         |
+| `app/services/` | Order, checkout and payment flows                                  |
+| `app/models/`   | SQLAlchemy models persisted in the database                        |
+| `app/db/`       | Database integration configuration                                 |
+| `app/core/`     | Central application settings                                       |
+| `alembic/`      | Migrations and schema evolution                                    |
+| `scripts/`      | Initial load scripts and utilities                                 |
+| `tests/`        | Automated tests                                                    |
 
 ## Tech Stack
 
@@ -74,7 +74,7 @@ flowchart LR
 
 * Pytest
 
-## Estrutura do projeto
+## Project structure
 
 ```text
 bella-napoli/
@@ -97,12 +97,12 @@ bella-napoli/
 └── README.md
 ```
 
-## Banco de dados
+## Database
 
-O projeto utiliza PostgreSQL como banco de dados principal.
+The project uses PostgreSQL as its main database.
 
-A evolução do schema é controlada por migrations do Alembic, atualmente cobrindo entidades relacionadas a:
+Schema evolution is controlled by Alembic migrations, currently covering entities related to:
 
-* categorias e produtos;
-* variantes de produtos;
+* categories and products;
+* product variants;
 * cl
